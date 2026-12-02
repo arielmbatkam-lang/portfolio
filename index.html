@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rick ARIEL | Portfolio Cloud & Cybersécurité</title>
 
-    <link rel="stylesheet" href="./Rick MBATKAM _ Portfolio Cloud & Cybersécurité_files/all.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <style>
@@ -143,7 +142,7 @@
 
         .grid-3 {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 1.5rem;
             margin-bottom: 3rem;
             align-items: start;
@@ -281,6 +280,55 @@
             font-weight: bold;
         }
 
+        /* Galerie d'images dans les projets */
+        .project-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 0.6rem;
+            margin-top: 1rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .project-gallery img {
+            width: 100%;
+            height: 95px;
+            object-fit: cover;
+            border: 1px solid #00ff66;
+            border-radius: 4px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            cursor: zoom-in;
+        }
+
+        .project-gallery img:hover {
+            transform: scale(1.04);
+            box-shadow: 0 0 12px rgba(0, 255, 102, 0.8);
+            border-color: #ffffff;
+        }
+
+        /* Lightbox plein écran */
+        #lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.92);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            cursor: zoom-out;
+        }
+
+        #lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            border: 2px solid #00ff66;
+            box-shadow: 0 0 25px rgba(0, 255, 102, 0.6);
+            border-radius: 6px;
+        }
+
         .btn {
             display: inline-flex;
             align-items: center;
@@ -331,6 +379,11 @@
 
     <canvas id="matrix-canvas"></canvas>
 
+    <!-- Fenêtre d'agrandissement des images -->
+    <div id="lightbox" onclick="this.style.display='none'">
+        <img id="lightbox-img" src="" alt="Aperçu agrandi">
+    </div>
+
     <nav>
         <div class="nav-logo"><i class="fa-solid fa-terminal"></i> SYSTEM_ROOT@RICK:~#</div>
         <ul class="nav-links">
@@ -359,7 +412,7 @@
         <div class="box-card-static" style="margin-bottom: 3rem;">
             <h3><i class="fa-solid fa-address-card" style="color:#00ff66;"></i> Mon Profil Professionnel</h3>
             <p style="margin-bottom: 0.8rem;">
-                Mon objectif est de devenir ingénieur en cybersécurité. Je construis ce parcours étape par étape : d’abord les bases en systèmes et réseaux (virtualisation avec Proxmox, filtrage avec pfSense, VLAN, Active Directory, supervision avec Zabbix), puis la sécurité par la pratique, sur mes propres labos et sur Root-Me.
+                Mon objectif est de devenir ingénieur en cybersécurité. Je construis ce parcours étape par étape : d’abord les bases en systèmes et réseaux (virtualisation avec Proxmox, filtrage avec OPNsense/pfSense, VLAN, Active Directory, supervision avec Zabbix), puis la sécurité par la pratique, sur mes propres labos et sur Root-Me.
             </p>
             <p style="margin-bottom: 1rem;">
                 Je prépare le titre « Administrateur Systèmes, Réseaux et Cybersécurité » à Igensia Tech et je cherche un stage de 4 à 6 mois à partir de février 2027 pour appliquer ces compétences dans un environnement professionnel.
@@ -448,15 +501,15 @@
                 <div class="details-panel">
                     <ul>
                         <li>Sécurité physique du parc informatique et des postes clients.</li>
-                        <li>Sécurité des réseaux Wi-Fi et configuration de pare-feux (pfSense, Fortinet) avec accès VPN (Tailscale).</li>
+                        <li>Sécurité des réseaux Wi-Fi et configuration de pare-feux (OPNsense, pfSense, Fortinet) avec accès VPN (Tailscale).</li>
                         <li>Sécurité et sauvegarde des systèmes de données, plan de reprise d'activité (PRA).</li>
                         <li>Panorama des normes et de la démarche qualité.</li>
                     </ul>
                     <div class="tag-container">
+                        <span class="tag">OPNsense</span>
                         <span class="tag">pfSense</span>
                         <span class="tag">Fortinet</span>
-                        <span class="tag">VPN</span>
-                        <span class="tag">Tailscale</span>
+                        <span class="tag">VPN / Tailscale</span>
                         <span class="tag">Sauvegardes / PRA</span>
                         <span class="tag">Normes & qualité</span>
                     </div>
@@ -553,8 +606,9 @@
             </div>
         </div>
 
-        <h2 class="section-title" id="projets"><i class="fa-solid fa-diagram-project"></i> PROJETS PERSONNELS & INFRASTRUCTURES</h2>
+        <h2 class="section-title" id="projets"><i class="fa-solid fa-diagram-project"></i> PROJET PERSONNEL & INFRASTRUCTURES</h2>
         <div class="grid-3">
+            <!-- PROJET 1 : PROXMOX LABO A DISTANCE -->
             <div class="box-card">
                 <i class="fa-solid fa-desktop box-icon"></i>
                 <h3>
@@ -567,10 +621,16 @@
                     <ul>
                         <li>Déploiement d'un hyperviseur Proxmox VE.</li>
                         <li>Création et gestion de conteneurs et VM Linux (Debian, Ubuntu).</li>
-                        <li>Configuration de ponts réseaux (bridges) pour interconnecter systems.</li>
-                        <li>Nouveau labo en cours de construction : VM Debian et conteneurs LXC.</li>
-                        <li>Accès distant sécurisé par VPN Tailscale : conteneur LXC Debian 12 en subnet router, route annoncée puis approuvée.</li>
+                        <li>Configuration de ponts réseaux (bridges) pour interconnecter les systèmes.</li>
+                        <li>Accès distant sécurisé par VPN Tailscale : conteneur LXC Debian 12 en subnet router.</li>
                     </ul>
+                    
+                    <div class="project-gallery">
+                        <img src="images/proxmox.png" alt="Interface Proxmox VE" onclick="openLightbox(event, this.src)">
+                        <img src="images/proxmox%20reseau.png" alt="Configuration réseau Proxmox" onclick="openLightbox(event, this.src)">
+                        <img src="images/reseau.png" alt="Topologie réseau" onclick="openLightbox(event, this.src)">
+                    </div>
+
                     <div class="tag-container">
                         <span class="tag">Proxmox</span>
                         <span class="tag">Debian</span>
@@ -580,24 +640,31 @@
                 </div>
             </div>
 
+            <!-- PROJET 2 : RESEAU VIRTUEL (OPNsense + VLAN + Zabbix) -->
             <div class="box-card">
                 <i class="fa-solid fa-boxes-stacked box-icon"></i>
                 <h3>
                     <span>Infrastructure Réseau Virtuelle</span>
                     <span class="click-hint"><i class="fa-solid fa-plus"></i> Détailler</span>
                 </h3>
-                <div class="card-date">Premier projet de réseau virtualisé</div>
-                <p>Première infrastructure réseau : serveur Proxmox, pare-feu pfSense, VLAN et supervision.</p>
+                <div class="card-date">Projet de réseau virtualisé</div>
+                <p>Infrastructure réseau : serveur Proxmox, pare-feu OPNsense, VLAN et supervision Zabbix.</p>
                 <div class="details-panel">
                     <ul>
                         <li>Serveur Proxmox VE hébergeant l'ensemble de l'infrastructure.</li>
-                        <li>Pare-feu pfSense avec règles de filtrage entre les réseaux.</li>
+                        <li>Pare-feu OPNsense avec règles de filtrage entre les réseaux.</li>
                         <li>Segmentation en VLAN par usage : VLAN professeurs et VLAN étudiants.</li>
-                        <li>Supervision avec un agent Zabbix.</li>
+                        <li>Supervision des équipements avec Zabbix.</li>
                     </ul>
+
+                    <div class="project-gallery">
+                        <img src="images/vlan%202%20opensesnes.png" alt="Configuration VLAN OPNsense" onclick="openLightbox(event, this.src)">
+                        <img src="images/zabbix.png" alt="Supervision Zabbix" onclick="openLightbox(event, this.src)">
+                    </div>
+
                     <div class="tag-container">
                         <span class="tag">Proxmox</span>
-                        <span class="tag">pfSense</span>
+                        <span class="tag">OPNsense</span>
                         <span class="tag">VLAN</span>
                         <span class="tag">Règles de filtrage</span>
                         <span class="tag">Zabbix</span>
@@ -605,6 +672,7 @@
                 </div>
             </div>
 
+            <!-- PROJET 3 : DOMAINE ACTIVE DIRECTORY -->
             <div class="box-card">
                 <i class="fa-solid fa-sitemap box-icon"></i>
                 <h3>
@@ -619,6 +687,11 @@
                         <li>Configuration des rôles DNS, DHCP et des stratégies de groupe (GPO).</li>
                         <li>Casser puis réparer le serveur pour simuler des pannes réelles.</li>
                     </ul>
+
+                    <div class="project-gallery">
+                        <img src="images/utilisateur%20domain.png" alt="Gestion des utilisateurs Active Directory" onclick="openLightbox(event, this.src)">
+                    </div>
+
                     <div class="tag-container">
                         <span class="tag">Windows Server</span>
                         <span class="tag">Active Directory</span>
@@ -627,6 +700,7 @@
                 </div>
             </div>
 
+            <!-- PROJET 4 : SECURITE PERIMETRIQUE -->
             <div class="box-card">
                 <i class="fa-solid fa-shield-virus box-icon"></i>
                 <h3>
@@ -637,13 +711,13 @@
                 <p>Mise en place de pare-feux et automatisation des sauvegardes.</p>
                 <div class="details-panel">
                     <ul>
-                        <li>Installation et règles de filtrage sous pare-feu PfSense.</li>
+                        <li>Installation et règles de filtrage sous pare-feu OPNsense / pfSense.</li>
                         <li>Accès distant sécurisé au labo par VPN Tailscale.</li>
                         <li>Durcissement des accès SSH et rôles de moindre privilège (RBAC).</li>
                         <li>Automatisation des procédures de sauvegarde de VM (PRA).</li>
                     </ul>
                     <div class="tag-container">
-                        <span class="tag">PfSense</span>
+                        <span class="tag">OPNsense</span>
                         <span class="tag">Tailscale</span>
                         <span class="tag">Fortinet</span>
                         <span class="tag">PRA/PCA</span>
@@ -768,12 +842,20 @@
     </footer>
 
     <script>
+        function openLightbox(event, src) {
+            event.stopPropagation();
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            lightboxImg.src = src;
+            lightbox.style.display = 'flex';
+        }
+
         document.addEventListener('DOMContentLoaded', () => {
             const cards = document.querySelectorAll('.box-card');
 
             cards.forEach(card => {
                 card.addEventListener('click', (e) => {
-                    if (e.target.tagName === 'A') return;
+                    if (e.target.tagName === 'A' || e.target.tagName === 'IMG') return;
                     e.stopPropagation();
                     
                     card.classList.toggle('active');
